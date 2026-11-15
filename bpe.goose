@@ -1,5 +1,5 @@
 import std; import os;
-import dictionary;
+import dict;
 
 var data : u16[>..] = [];
 
@@ -85,19 +85,17 @@ fn lessThan(lhs: VPair, rhs:VPair) -> bool {
     return lhs.value2 < rhs.value2;
 }
 
-fn calcPairHisto() -> dictionary<VPair, u32> {
-    let h = dictionary<VPair, u32>{};
+fn calcPairHisto(ph: dict<VPair, u32>&) {
     let pairs = newPairWalker();
     loop {
         let p1, p2, ok = pairs.next();
         if ok {
-            h.update(VPair{value1: data[p1], value2: data[p2]}, 0) { it += 1; };
+            ph.update(VPair{value1: data[p1], value2: data[p2]}, 0) { it += 1; };
         } else { break; }
     }
-    return h;
 }
 
-fn mostFreqVals(h: dictionary<VPair, u32>&) -> VPair, u32, u32 {
+fn mostFreqVals(h: dict<VPair, u32>&) -> VPair, u32, u32 {
     var minTop = VPair{value1:65535, value2:65535};
     var maxN:u32 = 0; var total:u32 = 0;
     h.each() { k, n =>
@@ -115,7 +113,7 @@ fn mostFreqVals(h: dictionary<VPair, u32>&) -> VPair, u32, u32 {
     return minTop, maxN, total;
 }
 
-fn replacePair(oldValuePair: VPair, newVal: u16, ph: dictionary<VPair, u32>&) {
+fn replacePair(oldValuePair: VPair, newVal: u16, ph: dict<VPair, u32>&) {
     let pairs = newPairWalker();
     loop {
         let p1,p2,ok = pairs.next();
@@ -143,7 +141,7 @@ fn replacePair(oldValuePair: VPair, newVal: u16, ph: dictionary<VPair, u32>&) {
 
 var nextValue : u16 = 256;
 
-fn oneStep(step: i64, ph: dictionary<VPair, u32>&) -> bool {
+fn oneStep(step: i64, ph: dict<VPair, u32>&) -> bool {
     let vp, n, total = mostFreqVals(ph);
     if n == 1 { return true; }
     if total < data.len * 0.707 {
@@ -184,7 +182,8 @@ fn main() {
     let argv = args();
     let fname = if argv.len > 1 { argv[1] } else { "enw3" };
     loadData(fname);
-    var ph = calcPairHisto();
+    var ph = dict<VPair, u32>{};
+    calcPairHisto(ph);
     for i in 1..65000 {
         if oneStep(i, ph) { break; }
     }

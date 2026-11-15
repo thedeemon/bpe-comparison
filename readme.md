@@ -14,7 +14,8 @@ Compared on a 1000000 byte file (enw6):
 | Language      | Time, s    | Max Memory, MB |
 | ------------- | ---------- | -------------- | 
 | Swift         |  41        |   34           |
-| Rust          |  52        |   20           |
+| Goose*        |  49        |   15           |
+| Rust          |  49        |   20           |
 | C#            |  62        |   86           |
 | Python + Numba|  96        |  218           |
 | Goose         | 101        |   17           |
@@ -39,7 +40,7 @@ How the programs were built:
 // Target: x86_64-unknown-linux-gnu
 > swiftc -O bpe_st.swift -o bpe_st
 
-// rustc 1.96.1 (31fca3adb 2026-06-26) (Arch Linux rust 1:1.96.1-1)
+// rustc 1.99.0 (b940084d7 2026-09-28) (Arch Linux rust 1:1.99.0-1)
 > rustc -O -o bpers bpe.rs
 
 // dotnet 10.0.109
@@ -78,11 +79,12 @@ How the programs were built:
 // OCaml 5.2.0
 > ocamlopt -o bpeocaml -O2 bpe.ml
 
-// Goose v2026.3-linux-x64, compiles via GCC
+// Goose goose v2026.4-11-ga12523f2 (runtime d521138194f1), compiles via GCC
 > ./goose build bpe.goose -O2
+// Goose* uses a slightly different hash table implementation, not stdlib.
 
 // OS: Manjaro Linux x86_64
-// Kernel: 6.6.40-1-MANJARO
+// Kernel: 7.2.9-1-MANJARO #1 SMP PREEMPT_DYNAMIC
 // CPU: Intel i7-10710U (12) 
 ````
 

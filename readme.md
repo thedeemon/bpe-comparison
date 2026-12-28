@@ -13,6 +13,7 @@ Compared on a 1000000 byte file (enw6):
 
 | Language      | Time, s    | Max Memory, MB |
 | ------------- | ---------- | -------------- | 
+| Blood         |  36        |   18           |
 | Swift         |  41        |   34           |
 | Goose*        |  49        |   15           |
 | Rust          |  49        |   20           |
@@ -31,7 +32,7 @@ Compared on a 1000000 byte file (enw6):
 | Scala         | 941        |  977           |
 | Python        |6243        |   81           |
 
-(there's also a multithreaded version in Swift that ran in 30 s)
+(there's also a multithreaded version in Swift that ran in 22 s)
 
 How the programs were built:
 
@@ -42,6 +43,9 @@ How the programs were built:
 
 // rustc 1.99.0 (b940084d7 2026-09-28) (Arch Linux rust 1:1.99.0-1)
 > rustc -O -o bpers bpe.rs
+
+// Blood 0.0.26
+> blood build -o bpeblood
 
 // dotnet 10.0.109
 > dotnet publish -c Release -r linux-x64 --self-contained
